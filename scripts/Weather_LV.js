@@ -74,7 +74,6 @@ async function getCurrent() {
 				.map(f => f.properties)
 				.find(o => o.temperature && o.temperature.value != null &&
 					Date.now() - new Date(o.timestamp) < MAX_OBS_AGE_MS);
-			console.log(hit)
 			if (hit) return { tempF: cToF(hit.temperature.value), text: hit.textDescription };
 		} catch (e) { console.warn(`Station ${id} failed`, e); }
 	}
