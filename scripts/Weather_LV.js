@@ -142,7 +142,7 @@ function tick() {
 }
 if (SHOW_CLOCK) {
 	document.getElementById("clock").classList.remove("hidden");
-	tick(); setInterval(tick, 10 * 1000);
+	tick(); setInterval(tick, 1000);
 }
 
 update();
