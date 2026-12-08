@@ -1,0 +1,257 @@
+:root {
+	--h: min(100vh, 194px);
+	--bg: rgb(35, 63, 147);
+	--fg: #fff;
+	--low: #c9d6ff;
+	--sun: #FFC107;
+	--cloud: #d4d4d4;
+	--rain: #64b5f6;
+	--thund: #FF5722;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html,
+body {
+	background: var(--bg);
+	overflow: hidden;
+}
+
+body {
+	font-family: Arial, Helvetica, sans-serif;
+	color: var(--fg);
+}
+
+.bar {
+	height: var(--h);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 calc(var(--h) * 0.25);
+	gap: calc(var(--h) * 0.15);
+	white-space: nowrap;
+}
+
+.clock {
+	font-size: calc(var(--h) * 0.30);
+}
+
+.clock.hidden {
+	display: none;
+}
+
+.now {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--h) * 0.12);
+}
+
+.city {
+	font-size: calc(var(--h) * 0.22);
+	font-weight: bold;
+}
+
+.now-temp {
+	font-size: calc(var(--h) * 0.24);
+}
+
+.icon-lg {
+	width: calc(var(--h) * 0.30);
+	height: calc(var(--h) * 0.30);
+}
+
+.days {
+	display: flex;
+	flex: 1;
+	justify-content: space-around;
+	gap: calc(var(--h) * 0.1);
+}
+
+.day {
+	display: grid;
+	grid-template-columns: auto auto;
+	grid-template-rows: auto auto auto;
+	column-gap: calc(var(--h) * 0.06);
+	align-items: center;
+	justify-items: center;
+}
+
+.d-name {
+	grid-column: 1 / 3;
+	font-size: calc(var(--h) * 0.17);
+}
+
+.icon-sm {
+	grid-row: 2 / 4;
+	width: calc(var(--h) * 0.18);
+	height: calc(var(--h) * 0.18);
+}
+
+.d-hi {
+	font-size: calc(var(--h) * 0.18);
+	justify-self: start;
+}
+
+.d-lo {
+	font-size: calc(var(--h) * 0.16);
+	color: var(--low);
+	justify-self: start;
+}
+
+.d-hi.low {
+	color: var(--low);
+}
+
+/* "Tonight" tile: low shown in the high's spot */
+
+.status {
+	font-size: calc(var(--h) * 0.16);
+	opacity: 0.8;
+}
+
+/* ---- Icon animations ---- */
+svg .spin,
+svg .rock,
+svg .drift,
+svg .drop,
+svg .flake,
+svg .flash {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+svg .spin {
+	animation: spin 12s linear infinite;
+}
+
+svg .rock {
+	animation: rock 6s ease-in-out infinite alternate;
+}
+
+svg .drift {
+	animation: drift 4s ease-in-out infinite alternate;
+}
+
+svg .drop {
+	animation: fall 1s linear infinite;
+}
+
+svg .flake {
+	animation: snow 2.4s linear infinite;
+}
+
+svg .flash {
+	animation: flash 3s steps(1) infinite;
+}
+
+svg .d2 {
+	animation-delay: -0.33s;
+}
+
+svg .d3 {
+	animation-delay: -0.66s;
+}
+
+svg .flake.d2 {
+	animation-delay: -0.8s;
+}
+
+svg .flake.d3 {
+	animation-delay: -1.6s;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes rock {
+	from {
+		transform: rotate(-10deg);
+	}
+
+	to {
+		transform: rotate(10deg);
+	}
+}
+
+@keyframes drift {
+	from {
+		transform: translateX(-0.8px);
+	}
+
+	to {
+		transform: translateX(0.8px);
+	}
+}
+
+@keyframes fall {
+	0% {
+		transform: translateY(-2px);
+		opacity: 0;
+	}
+
+	30% {
+		opacity: 1;
+	}
+
+	100% {
+		transform: translateY(2.5px);
+		opacity: 0;
+	}
+}
+
+@keyframes snow {
+	0% {
+		transform: translate(0, -2px);
+		opacity: 0;
+	}
+
+	30% {
+		opacity: 1;
+	}
+
+	50% {
+		transform: translate(0.6px, 0.3px);
+	}
+
+	100% {
+		transform: translate(-0.4px, 2.5px);
+		opacity: 0;
+	}
+}
+
+@keyframes flash {
+
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	8% {
+		opacity: 0.2;
+	}
+
+	12% {
+		opacity: 1;
+	}
+
+	16% {
+		opacity: 0.3;
+	}
+
+	20% {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	svg * {
+		animation: none !important;
+	}
+}
